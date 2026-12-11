@@ -1,0 +1,7 @@
+# Prospective full-budget self-consistency baseline
+
+12 December 2026. Both public archives are still partial downloads. No aggregate correctness, policy accuracy or calibration winner has been computed.
+
+The original32-solution cap would prevent self-consistency from spending budgets64–512, while verifier policies could spend more on repeated verification. That would distort the intended fixed-budget comparison. Retain the first512 saved solutions per problem for self-consistency, with counts{1,2,4,8,16,32,64,128,256,512}. Retain verifier scores only for the first32 solutions and first16 verifications, as originally registered. At each budget the comparator uses the largest allowed self-consistency count. Calibration selection can choose any feasible SC count in the expanded grid or an originally registered verifier configuration. Tie-breaking and64/64problem split are unchanged.
+
+The release contains16384 saved solutions in the inspected first record. Structural preparation must establish at least512 solutions for all128 problems before scoring. This is a prospective design correction based on budget arithmetic and structural metadata, not an observed accuracy difference. Correctness need only be evaluated for the selected answer of each policy, rather than for every individual generated candidate. Report the asymmetric saved verifier grid as a scope limit; do not claim globally optimal allocations.

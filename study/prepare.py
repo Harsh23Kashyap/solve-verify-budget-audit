@@ -48,22 +48,22 @@ def main():
                     key=(problem,index);assert key not in verifications
                     verifications[key]=[score(row) for row in record['verifications'][:16]]
                 else:
-                    assert len(record['samples'])>=32 and problem not in solutions
+                    assert len(record['samples'])>=512 and problem not in solutions
                     gt=str(record['gt_answer'])
                     if '\\boxed' in gt:
                         gt=normalize_final_answer(remove_boxed(last_boxed_only_string(gt)))
                     else:gt=normalize_final_answer(gt)
-                    solutions[problem]={'id':str(problem),'question':record['question'],'ground_truth':gt,'solutions':[{'index':i,'text':text,'answer':normalize_final_answer(get_unnormalized_answer(text))} for i,text in enumerate(record['samples'][:32])]}
+                    solutions[problem]={'id':str(problem),'question':record['question'],'ground_truth':gt,'solutions':[{'index':i,'text':text,'answer':normalize_final_answer(get_unnormalized_answer(text))} for i,text in enumerate(record['samples'][:512])]}
                     print('Prepared solution record',problem,flush=True)
     assert set(solutions)==set(range(128)),('Unexpected problem coverage',len(solutions))
     assert len(verifications)==128*32,len(verifications)
     for problem,row in solutions.items():
         for solution in row['solutions']:
-            solution['verification_scores']=verifications[(problem,solution['index'])]
+            solution['verification_scores']=verifications[(problem,solution['index'])] if solution['index']<32 else []
     records=sorted(solutions.values(),key=lambda row:hashlib.sha256(('solve-verify-heldout-v1:'+row['id']).encode()).hexdigest())
     for index,row in enumerate(records):row['split']='calibration' if index<64 else 'heldout'
     target.write_text(json.dumps(records,ensure_ascii=False)+'\n')
-    preflight={'state':'pass','problems':128,'solutions':128*32,'saved_verification_scores':128*32*16,'calibration':64,'heldout':64,'correctness_scored':False,'prepared_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'source_members':members}
+    preflight={'state':'pass','problems':128,'solutions':128*512,'saved_verification_scores':128*32*16,'calibration':64,'heldout':64,'correctness_scored':False,'prepared_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'source_members':members}
     (ROOT/'results/structural-preflight.json').write_text(json.dumps(preflight,indent=2)+'\n')
     print('Structural preparation complete; no accuracy aggregate calculated.',flush=True)
 
