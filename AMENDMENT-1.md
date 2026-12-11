@@ -1,0 +1,9 @@
+# Prospective parser and verifier-score amendment
+
+12 December 2026, before aggregate correctness or policy accuracy is calculated. Acquisition is still running. Only archive headers and first-record structural keys are inspected for compatibility; no case-selection or outcome-driven changes.
+
+The source evaluation represents an unreturned probability with sentinel -1 and uses a present p(yes), otherwise1-p(no). A ratio of two scores is not defined when one token was outside the saved top-logprob set. Replace the initially proposed two-token normalization with the released source rule: valid p(yes)∈[0,1] takes precedence; otherwise a valid p(no) maps to1-p(no); if neither exists, stop the audit. This is declared before scoring. No text-verdict fallback is substituted silently.
+
+Use the exact answer extraction and normalization function bodies from lm-evaluation-harness v0.4.3, the version named by the released environment, with SymPy1.13.1 and antlr4 runtime4.11.1 for equivalence. Code unrelated to answer evaluation is excluded from the vendored module; license and function provenance are retained. Correctness is normalized exact match OR Minerva symbolic equivalence. The additional Hendrycks equivalence fallback in the paper's plotting utility is not included, so this is a documented metric variant rather than an exact reproduction. Empty/unparsed outputs remain explicit failures, with counts reported separately. Review disagreement samples before making a general capability claim; do not silently relabel them.
+
+The released repository's Minerva wrapper also references a GPT extraction helper absent from tagged lm-eval0.4.3, so its complete historical runtime is not established by the dependency list alone. No claim of exact environment or reported-figure reproduction is made. Primary source-order32-solution/16-verification prefix selection and64/64problem split remain unchanged.
