@@ -1,0 +1,24 @@
+[
+  {
+    "dataset": "sc-genrm-scaling/MATH128_Solutions_Llama-3.1-8B-Instruct",
+    "revision": "21cfa2fb707061993898048fadec733443b76f81",
+    "source_url": "https://huggingface.co/datasets/sc-genrm-scaling/MATH128_Solutions_Llama-3.1-8B-Instruct/resolve/21cfa2fb707061993898048fadec733443b76f81/compressed_Llama-3.1-8B-Instruct.tar.gz",
+    "file": "compressed_Llama-3.1-8B-Instruct.tar.gz",
+    "bytes": 290123407,
+    "sha256": "f4708c0ca6a05d46f3f4a877997277e673a9cd127b5d45a8d4f224ad4ee55057",
+    "matches_lfs_sha256": true,
+    "license": "apache-2.0",
+    "outcomes_scored": false
+  },
+  {
+    "dataset": "sc-genrm-scaling/MATH128_verifications_GenRM-FT_Llama-3.1-8B-Instruct",
+    "revision": "e4183b8ebdf85ec0edec747d8554816c36c087da",
+    "source_url": "https://huggingface.co/datasets/sc-genrm-scaling/MATH128_verifications_GenRM-FT_Llama-3.1-8B-Instruct/resolve/e4183b8ebdf85ec0edec747d8554816c36c087da/compressed_MATH128_verifications_GenRM-FT_Llama-3.1-8B-Instruct.tar.gz",
+    "file": "compressed_MATH128_verifications_GenRM-FT_Llama-3.1-8B-Instruct.tar.gz",
+    "bytes": 1358618386,
+    "sha256": "a05dafb06f526700e3ea732f5bd226c3cc627206f3478ada2574e934498ff4ef",
+    "matches_lfs_sha256": true,
+    "license": "apache-2.0",
+    "outcomes_scored": false
+  }
+]
