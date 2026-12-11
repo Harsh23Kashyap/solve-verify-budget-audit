@@ -23,3 +23,9 @@ try:select(record,(8,0))
 except ValueError:pass
 else:raise AssertionError('Incomplete prefix accepted')
 print('Authored tie, feasibility, full-budget baseline and missing-prefix checks passed.')
+# A missing verdict uses the same-S majority and still consumes its budget.
+missing={'solutions':[{'index':0,'answer':'a','verification_scores':[0,None]}, {'index':1,'answer':'b','verification_scores':[1,1]}]}
+assert select(missing,(2,1))==(1,False)
+assert select(missing,(2,2))==(0,True)
+assert cost((2,2))==10
+print('Complete-evidence fallback and charged-cost checks passed.')
