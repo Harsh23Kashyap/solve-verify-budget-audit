@@ -17,7 +17,8 @@ for weight in (1,2,4):
   assert winner==(1,0)
   comparator=max(s for s in SC_COUNTS if s<=budget)
   assert comparator==budget
-assert not [cfg for cfg in CONFIGS if cfg[1] and cost(cfg,4)<=8]
+assert [cfg for cfg in CONFIGS if cfg[1] and cost(cfg,4)<=8]==[(1,1)]
+assert not [cfg for cfg in CONFIGS if cfg[1] and cost(cfg,4)<=4]
 try:select(record,(8,0))
 except ValueError:pass
 else:raise AssertionError('Incomplete prefix accepted')
