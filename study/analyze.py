@@ -50,11 +50,12 @@ def main():
         for budget in BUDGETS:
             feasible=[cfg for cfg in CONFIGS if cost(cfg,weight)<=budget]
             chosen=calibration_winner(feasible,cal,weight)
-            verifier=calibration_winner([cfg for cfg in feasible if cfg[1]>0],cal,weight)
+            verifier_configs=[cfg for cfg in feasible if cfg[1]>0]
+            verifier=calibration_winner(verifier_configs,cal,weight) if verifier_configs else None
             comparator=(max(s for s in SC_COUNTS if s<=budget),0)
             oracle=calibration_winner(feasible,test,weight)
             diff=[outcomes[(i,chosen)]-outcomes[(i,comparator)] for i in heldout]
-            rows.append({'lambda':weight,'budget':budget,'selected':chosen,'cost':cost(chosen,weight),'calibration_accuracy':cal[chosen],'heldout_accuracy':test[chosen],'sc_comparator':comparator,'sc_accuracy':test[comparator],'difference':sum(diff)/64,'bootstrap_95':interval(diff),'fixes':diff.count(1),'losses':diff.count(-1),'ties':diff.count(0),'verifier_only_selected':verifier,'verifier_only_accuracy':test[verifier],'hindsight_oracle':oracle,'hindsight_accuracy':test[oracle]})
+            rows.append({'lambda':weight,'budget':budget,'selected':chosen,'cost':cost(chosen,weight),'calibration_accuracy':cal[chosen],'heldout_accuracy':test[chosen],'sc_comparator':comparator,'sc_accuracy':test[comparator],'difference':sum(diff)/64,'bootstrap_95':interval(diff),'fixes':diff.count(1),'losses':diff.count(-1),'ties':diff.count(0),'verifier_only_selected':verifier,'verifier_only_accuracy':test[verifier] if verifier is not None else None,'hindsight_oracle':oracle,'hindsight_accuracy':test[oracle]})
     output={'prepared_sha256':gate['prepared_sha256'],'metric':'normalized exact or Minerva symbolic; no Hendrycks fallback','seed':20261212,'bootstrap_draws':10000,'rows':rows,'decisions':decisions,'unique_correctness_evaluations':len(cache),'equivalence_exceptions':equivalence_errors}
     destination.write_text(json.dumps(output,indent=2)+'\n')
     print('Saved first registered outcome analysis.',flush=True)
