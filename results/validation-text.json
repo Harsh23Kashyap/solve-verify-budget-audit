@@ -1,0 +1,10 @@
+{
+  "analysis_sha256": "c8183eef78c823caece5548932a8b33dd8dc0323b0eece80369a9a822ff24cf0",
+  "state": "pass",
+  "problems": 128,
+  "decisions_reconstructed": 5120,
+  "allocation_rows_checked": 21,
+  "limitations": [
+    "Correctness labels use the registered source-derived symbolic metric; this structural check does not independently establish mathematical equivalence."
+  ]
+}

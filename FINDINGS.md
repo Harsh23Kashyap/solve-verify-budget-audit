@@ -1,0 +1,11 @@
+# Held-out allocation findings
+
+The probability-score primary study stopped before accuracy evaluation: the released prefix includes records with neither required probability. Both original archives match their published source hashes. A separate complete-evidence text-verdict study was registered before outcome scoring; it retains all problems and falls back to same-S majority voting whenever a requested source text verdict is missing. Requested verification compute remains charged.
+
+On the64held-out problems under the primarylambda2cost assumption, six of seven budgets tie full-budget self-consistency in accuracy. Budget256gains1/64(1.5625percentagepoints), with paired95%interval−7.8125to+10.9375pp;6fixes and5regressions. This does not establish an advantage. Atbudget512the accuracy tie still contains6fixes and6regressions; atbudget128there are4fixes and4regressions. Identical accuracy need not mean identical selected answers.
+
+Atbudgets8/16/32calibration chooses self-consistency with8/16/32solutions. At64it retains32solutions. At128/256/512it chooses32solutions with1verificationeach, costing96normalizedunits. All21rows, includinglambda1and4sensitivity, remain in the saved output. No budget was selected after seeing held-out performance for a positive headline.
+
+Structural coverage:65,536retained solutions, of which6,435fail the pinned source extraction;65,536registered verifier records, of which42,787have a valid saved probability and61,335have a source-recognized text verdict.4,119have neither. Missing answers remain failures; missing verdicts cause explicit policy fallback, not dropped problems. Only307unique problem/selected-answer pairs require symbolic correctness evaluation; every5120policydecision is retained.
+
+Independent reconstruction verifies the fixed split, selected indices, text-verdict fallback flags, tie rules, budget/calibration selection, held-out accuracy arithmetic and all paired bootstrap bounds. It does not independently prove mathematical equivalence for every symbolic answer. The registered metric omits the source's extra Hendrycks fallback, and source-order prefixes differ from the paper's random-subset estimator. No new model inference, live latency measurement, cross-domain generalization or globally optimal allocation claim.
