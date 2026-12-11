@@ -1,0 +1,1 @@
+The original probability-score primary study stopped at structural validation because required probabilities were unavailable. Displayed allocation results belong only to the separately registered complete-evidence text-verdict study. Missing text verdicts trigger same-S self-consistency fallback; all requested verification compute remains charged. No cases are dropped.
