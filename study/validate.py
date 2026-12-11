@@ -2,14 +2,17 @@
 import hashlib
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+TEXT_MODE='--text-verdict' in sys.argv
+ANALYSIS=ROOT/('results/analysis-text.json' if TEXT_MODE else 'results/analysis.json')
 
 def main():
-    source=ROOT/'sources/prepared-records.json'
-    results=json.loads((ROOT/'results/analysis.json').read_text())
+    source=ROOT/('sources/prepared-text-records.json' if TEXT_MODE else 'sources/prepared-records.json')
+    results=json.loads((ANALYSIS).read_text())
     assert hashlib.sha256(source.read_bytes()).hexdigest()==results['prepared_sha256']
     records=json.loads(source.read_text())
     ordered=sorted(records,key=lambda r:hashlib.sha256(('solve-verify-heldout-v1:'+r['id']).encode()).hexdigest())
@@ -20,7 +23,9 @@ def main():
     for decision in results['decisions']:
         record=by_id[decision['id']];s,v=decision['s'],decision['v']
         candidates=record['solutions'][:s]
-        if v:
+        fallback=bool(v and any(value is None for c in candidates for value in c['verification_scores'][:v]))
+        assert decision['verification_fallback']==fallback
+        if v and not fallback:
             values=[sum(c['verification_scores'][:v])/v for c in candidates]
             index=values.index(max(values))
             tied=values.count(max(values))>1
@@ -54,8 +59,8 @@ def main():
         rng=random.Random(20261212)
         draws=sorted(sum(rng.choice(diff) for _ in range(64))/64 for _ in range(10000))
         assert row['bootstrap_95']==[draws[249],draws[9749]]
-    proof={'analysis_sha256':hashlib.sha256((ROOT/'results/analysis.json').read_bytes()).hexdigest(),'state':'pass','problems':128,'decisions_reconstructed':len(results['decisions']),'allocation_rows_checked':len(results['rows']),'limitations':['Correctness labels use the registered source-derived symbolic metric; this structural check does not independently establish mathematical equivalence.']}
-    (ROOT/'results/validation.json').write_text(json.dumps(proof,indent=2)+'\n')
+    proof={'analysis_sha256':hashlib.sha256((ANALYSIS).read_bytes()).hexdigest(),'state':'pass','problems':128,'decisions_reconstructed':len(results['decisions']),'allocation_rows_checked':len(results['rows']),'limitations':['Correctness labels use the registered source-derived symbolic metric; this structural check does not independently establish mathematical equivalence.']}
+    (ROOT/('results/validation-text.json' if TEXT_MODE else 'results/validation.json')).write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof))
 
 if __name__=='__main__':main()
