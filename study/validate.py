@@ -31,6 +31,8 @@ def main():
             tied=sum(n==largest for n in counts.values())>1
         assert decision['selected_index']==index
         assert decision['answer']==candidates[index]['answer']
+        assert decision['unparsed']==(not bool(candidates[index]['answer']) or candidates[index]['extracted_answer']=='[invalidanswer]')
+        if decision['unparsed']:assert not decision['correct']
         assert decision['tie']==tied and decision['split']==record['split']
         key=(s,v);decisions.setdefault(key,{})[record['id']]=int(decision['correct'])
     calibration=[r['id'] for r in ordered[:64]];heldout=[r['id'] for r in ordered[64:]]

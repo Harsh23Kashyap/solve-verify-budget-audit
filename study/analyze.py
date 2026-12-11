@@ -2,6 +2,7 @@
 import hashlib
 import json
 import random
+import subprocess
 from pathlib import Path
 from policies import CONFIGS,SC_COUNTS,BUDGETS,cost,select,calibration_winner
 from vendor.minerva_math import is_equiv
@@ -57,7 +58,7 @@ def main():
             oracle=calibration_winner(feasible,test,weight)
             diff=[outcomes[(i,chosen)]-outcomes[(i,comparator)] for i in heldout]
             rows.append({'lambda':weight,'budget':budget,'selected':chosen,'cost':cost(chosen,weight),'calibration_accuracy':cal[chosen],'heldout_accuracy':test[chosen],'sc_comparator':comparator,'sc_accuracy':test[comparator],'difference':sum(diff)/64,'bootstrap_95':interval(diff),'fixes':diff.count(1),'losses':diff.count(-1),'ties':diff.count(0),'verifier_only_selected':verifier,'verifier_only_accuracy':test[verifier] if verifier is not None else None,'hindsight_oracle':oracle,'hindsight_accuracy':test[oracle]})
-    output={'prepared_sha256':gate['prepared_sha256'],'metric':'normalized exact or Minerva symbolic; no Hendrycks fallback','seed':20261212,'bootstrap_draws':10000,'rows':rows,'decisions':decisions,'unique_correctness_evaluations':len(cache),'equivalence_exceptions':equivalence_errors}
+    output={'prepared_sha256':gate['prepared_sha256'],'metric':'normalized exact or Minerva symbolic; no Hendrycks fallback','seed':20261212,'bootstrap_draws':10000,'rows':rows,'decisions':decisions,'execution_code_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'parser_coverage':{'retained_solutions':sum(len(r['solutions']) for r in records),'unparsed_solutions':sum(s['extracted_answer']=='[invalidanswer]' or not s['answer'] for r in records for s in r['solutions'])},'unique_correctness_evaluations':len(cache),'equivalence_exceptions':equivalence_errors}
     destination.write_text(json.dumps(output,indent=2)+'\n')
     print('Saved first registered outcome analysis.',flush=True)
 
