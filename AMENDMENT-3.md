@@ -1,0 +1,3 @@
+# Parser sentinel accounting correction
+
+Prospective,12December2026, before structural preparation or aggregate scoring. The pinned Minerva extractor returns the literal `[invalidanswer]` for extraction failure, not an empty string. Preserve the raw extraction field and mark both that sentinel and empty normalized answers as unparsed. Treat them as incorrect without symbolic evaluation. They remain in all denominators and policy selections; do not drop or replace them. This corrects missingness accounting to the already registered intent, without changing successful extractions or selecting cases based on outcomes.

@@ -28,17 +28,18 @@ def main():
         for config in CONFIGS:
             index,tied=select(record,config)
             answer=record['solutions'][index]['answer']
+            unparsed=not bool(answer) or record['solutions'][index]['extracted_answer']=='[invalidanswer]'
             key=(record['id'],answer)
             if key not in cache:
-                exact=bool(answer) and answer==ground
+                exact=not unparsed and answer==ground
                 symbolic=False
-                if answer and not exact:
+                if not unparsed and not exact:
                     try:symbolic=bool(is_equiv(answer,ground))
                     except Exception as error:
                         equivalence_errors.append({'id':record['id'],'answer':answer,'error':type(error).__name__})
                 cache[key]=bool(exact or symbolic)
             outcomes[(record['id'],config)]=int(cache[key])
-            decisions.append({'id':record['id'],'split':record['split'],'s':config[0],'v':config[1],'selected_index':index,'answer':answer,'ground_truth':ground,'correct':cache[key],'tie':tied,'unparsed':not bool(answer)})
+            decisions.append({'id':record['id'],'split':record['split'],'s':config[0],'v':config[1],'selected_index':index,'answer':answer,'ground_truth':ground,'correct':cache[key],'tie':tied,'unparsed':unparsed})
         print('Scored problem',record['id'],flush=True)
     calibration=[r['id'] for r in records if r['split']=='calibration']
     heldout=[r['id'] for r in records if r['split']=='heldout']

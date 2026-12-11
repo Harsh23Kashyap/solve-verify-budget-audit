@@ -53,7 +53,7 @@ def main():
                     if '\\boxed' in gt:
                         gt=normalize_final_answer(remove_boxed(last_boxed_only_string(gt)))
                     else:gt=normalize_final_answer(gt)
-                    solutions[problem]={'id':str(problem),'question':record['question'],'ground_truth':gt,'solutions':[{'index':i,'text':text,'answer':normalize_final_answer(get_unnormalized_answer(text))} for i,text in enumerate(record['samples'][:512])]}
+                    solutions[problem]={'id':str(problem),'question':record['question'],'ground_truth':gt,'solutions':[{'index':i,'text':text,'extracted_answer':get_unnormalized_answer(text),'answer':normalize_final_answer(get_unnormalized_answer(text))} for i,text in enumerate(record['samples'][:512])]}
                     print('Prepared solution record',problem,flush=True)
     assert set(solutions)==set(range(128)),('Unexpected problem coverage',len(solutions))
     assert len(verifications)==128*32,len(verifications)
