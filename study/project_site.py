@@ -11,6 +11,7 @@ def main():
     analysis=json.loads(analysis_path.read_text())
     validation=json.loads(validation_path.read_text())
     assert validation['state']=='pass'
+    assert validation['analysis_sha256']==hashlib.sha256(analysis_path.read_bytes()).hexdigest()
     # Each displayed example is a deterministic held-out problem, never a
     # hand-picked success. Keep all policy decisions so budget controls agree.
     records=json.loads((ROOT/'sources/prepared-records.json').read_text())

@@ -52,7 +52,7 @@ def main():
         rng=random.Random(20261212)
         draws=sorted(sum(rng.choice(diff) for _ in range(64))/64 for _ in range(10000))
         assert row['bootstrap_95']==[draws[249],draws[9749]]
-    proof={'state':'pass','problems':128,'decisions_reconstructed':len(results['decisions']),'allocation_rows_checked':len(results['rows']),'limitations':['Correctness labels use the registered source-derived symbolic metric; this structural check does not independently establish mathematical equivalence.']}
+    proof={'analysis_sha256':hashlib.sha256((ROOT/'results/analysis.json').read_bytes()).hexdigest(),'state':'pass','problems':128,'decisions_reconstructed':len(results['decisions']),'allocation_rows_checked':len(results['rows']),'limitations':['Correctness labels use the registered source-derived symbolic metric; this structural check does not independently establish mathematical equivalence.']}
     (ROOT/'results/validation.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof))
 
