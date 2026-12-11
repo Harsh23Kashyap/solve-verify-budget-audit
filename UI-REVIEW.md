@@ -9,3 +9,5 @@ Phone390×844: budget controls, cost assumption, allocation meter, result, uncer
 A realHTTP404test used an isolated static copy withoutdata.json. The error andRetry appeared. Restoring the data file and clickingRetry recovered the complete desk. No scientific files were removed or changed. The original server/copy remain distinct.
 
 No captured console errors in the initial21-allocation/64-selector exercise. KaTeX includes MathML and its license; this is not a spoken screen-reader test. No fullVoiceOver, exhaustive contrast audit, OS reduced-motion emulation or performance-score claim. Charts are reactive but have no autoplay animation. Keyboard focus and final hosted publication are separate acceptance checks.
+
+Final local follow-up: all64problem selectors were revisited at390px after the official math-renderer repair. No page-level width overflow or KaTeX error element appeared. The keyboard skip link transferred focus to the allocation region. Previous/next and both disclosures passed. These are source-specific UI observations, not spoken-reader or general accessibility certification.
