@@ -1,0 +1,11 @@
+# Separate secondary study: complete-evidence text verification
+
+Registered12December2026 after coverage inspection, before any answer-correctness aggregate, policy accuracy or calibration selection. This does not complete or replace the stopped probability-score primary study. The original protocol, failure log and registered probability rule remain unchanged.
+
+The full registered prefix contains65,536verifier records.42,787have a saved valid probability;61,335have a verdict recognized by the original source text parser;4,119have neither. The original matching config explicitly uses text verdicts, not logprobs. The first probability record has both sentinels−1. These structural findings motivate a separately named text-verdict study.
+
+Use the verbatim source `extract_final_verification` rule, including its status fallback. Preserve each True/False/None result. Do not invent a semantic parser or silently infer a verdict from general prose. For each S×Vprefix, use binary-verdict means only if every requested verdict is recognized. If any is None, fall back to majority self-consistency over those sameSsolutions and still charge the whole requested verification budget. This intentionally conservative complete-evidence policy is a proposed reliability rule, not the paper's treatment of missing outputs. Record the fallback on every decision. No problem, solution or verifier record is dropped.
+
+All previous choices remain frozen:128problems, SHA25664/64split, SCcounts1..512, verificationS1..32,V1..16, budgets8..512, primarycostlambda2and sensitivity1/4, deterministic earliest-index ties, calibration selection, full-budgetSCcomparator, allsevenbudgetoutcomes,10,000pairedbootstrapdrawsseed20261212, registered Minerva metric variant. Report fallback coverage and calibration-to-heldout results at every budget. No best-budget headline. No claim of exact paper replication, new model inference or generally optimal allocation.
+
+Use separate prepared-text-records.json, structural-text-preflight.json, analysis-text.json and validation-text.json. Preserve the stopped primary and show its state prominently in the application and documentation. A successful secondary result cannot be described as completion of the primary probability study.

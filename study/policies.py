@@ -14,7 +14,7 @@ def select(record,config):
     s,v=config
     choices=record['solutions'][:s]
     if len(choices)!=s:raise ValueError('Incomplete solution prefix')
-    if v==0:
+    if v==0 or any(score is None for item in choices for score in item['verification_scores'][:v]):
         votes=Counter(item['answer'] for item in choices)
         best=max(votes.values())
         winners=[item for item in choices if votes[item['answer']]==best]

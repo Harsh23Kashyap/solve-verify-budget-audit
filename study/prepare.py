@@ -3,14 +3,20 @@ import hashlib
 import json
 import re
 import tarfile
+import sys
+from vendor.source_verdict import extract_final_verification
 from pathlib import Path
 import yaml
 from vendor.minerva_math import get_unnormalized_answer,normalize_final_answer,last_boxed_only_string,remove_boxed
 
 ROOT=Path(__file__).resolve().parents[1]
 LOADER=yaml.CSafeLoader
+TEXT_MODE='--text-verdict' in sys.argv
 
 def score(verification):
+    if TEXT_MODE:
+        verdict=extract_final_verification(verification['verification'])
+        return None if verdict is None else int(verdict)
     yes,no=verification['p(yes)'],verification['p(no)']
     if isinstance(yes,(float,int)) and 0<=yes<=1:
         return float(yes)
@@ -22,7 +28,7 @@ def main():
     source=ROOT/'sources'
     acquisition=json.loads((source/'acquisition-complete.json').read_text())
     assert len(acquisition)==2 and all(row['matches_lfs_sha256'] for row in acquisition)
-    target=source/'prepared-records.json'
+    target=source/('prepared-text-records.json' if TEXT_MODE else 'prepared-records.json')
     if target.exists():raise SystemExit('Prepared records already exist; preserve them.')
     solutions={};verifications={};members=[]
     for acquired in acquisition:
@@ -63,8 +69,8 @@ def main():
     records=sorted(solutions.values(),key=lambda row:hashlib.sha256(('solve-verify-heldout-v1:'+row['id']).encode()).hexdigest())
     for index,row in enumerate(records):row['split']='calibration' if index<64 else 'heldout'
     target.write_text(json.dumps(records,ensure_ascii=False)+'\n')
-    preflight={'state':'pass','problems':128,'solutions':128*512,'saved_verification_scores':128*32*16,'calibration':64,'heldout':64,'correctness_scored':False,'prepared_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'source_members':members}
-    (ROOT/'results/structural-preflight.json').write_text(json.dumps(preflight,indent=2)+'\n')
+    preflight={'state':'pass','problems':128,'solutions':128*512,'saved_verification_scores':128*32*16,'calibration':64,'heldout':64,'correctness_scored':False,'score_mode':'source_text_complete_evidence' if TEXT_MODE else 'probability_strict','prepared_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'source_members':members}
+    (ROOT/('results/structural-text-preflight.json' if TEXT_MODE else 'results/structural-preflight.json')).write_text(json.dumps(preflight,indent=2)+'\n')
     print('Structural preparation complete; no accuracy aggregate calculated.',flush=True)
 
 if __name__=='__main__':main()
