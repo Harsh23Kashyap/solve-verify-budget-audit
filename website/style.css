@@ -6,3 +6,5 @@
 .question,.answer p{overflow-x:auto;max-width:100%;padding-bottom:4px}
 
 .jump{display:inline-block;margin-top:24px;font-weight:bold}#allocation:focus{outline:none}header{flex-wrap:wrap}main{overflow-wrap:anywhere}.table-scroll:focus-visible{outline:3px solid #a33b23;outline-offset:4px}
+
+#allocation{min-height:100vh}
