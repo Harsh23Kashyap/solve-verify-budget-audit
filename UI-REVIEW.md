@@ -11,3 +11,14 @@ A realHTTP404test used an isolated static copy withoutdata.json. The error andRe
 No captured console errors in the initial21-allocation/64-selector exercise. KaTeX includes MathML and its license; this is not a spoken screen-reader test. No fullVoiceOver, exhaustive contrast audit, OS reduced-motion emulation or performance-score claim. Charts are reactive but have no autoplay animation. Keyboard focus and final hosted publication are separate acceptance checks.
 
 Final local follow-up: all64problem selectors were revisited at390px after the official math-renderer repair. No page-level width overflow or KaTeX error element appeared. The keyboard skip link transferred focus to the allocation region. Previous/next and both disclosures passed. These are source-specific UI observations, not spoken-reader or general accessibility certification.
+
+
+## Follow-up — 20 December 2026
+
+The opening now asks “Solve again. Or verify?” and offers a direct comparison action. The original stopped probability study, separate text-verdict study, lack of established allocation advantage and missing-verdict fallback remain visible. The footer links directly to this study’s code and evidence. The existing blue/yellow allocation desk and all scientific content are retained.
+
+Chart labels previously measured about 9px on phones and tablets. The plot now follows its available width with larger labels: at least 12.30px on the checked phone width and 16px on tablet. The exact-results table is a named keyboard-scroll region, and the opening action transfers keyboard focus. An authored decision icon supplies the site favicon.
+
+All 21 budget/cost combinations were checked against saved differences, intervals, fixes/losses/ties, fallback counts and plotted points. All 64 held-out problems were checked at the primary budget-256 allocation, including exact answer TeX, correctness/fallback labels and phone equation containment. All 22 actual downloaded packets match the saved allocation, problem, analysis hash, scope, metric and limitations. Previous/next boundary controls, skip/action focus, expanded automated checks and two-times computed HTML text enlargement pass. A real 404/Retry test recovers all budget and problem choices.
+
+The public arithmetic/bootstrap/projection checker passes. All 57 other original tracked files, saved results, data, scientific scripts and local math assets remain unchanged. This is not a fresh full private source-selection reconstruction, new inference, spoken VoiceOver, native browser zoom or cross-browser certification.

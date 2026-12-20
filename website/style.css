@@ -4,3 +4,5 @@
 
 .question .katex{font-size:1.05em}.answer .katex{font-size:1.1em}.katex-display{overflow-x:auto;overflow-y:hidden}.answer p{white-space:normal}.katex{max-width:100%;overflow-wrap:normal}
 .question,.answer p{overflow-x:auto;max-width:100%;padding-bottom:4px}
+
+.jump{display:inline-block;margin-top:24px;font-weight:bold}#allocation:focus{outline:none}header{flex-wrap:wrap}main{overflow-wrap:anywhere}.table-scroll:focus-visible{outline:3px solid #a33b23;outline-offset:4px}
